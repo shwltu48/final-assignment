@@ -159,6 +159,12 @@ img.fox { object-position: 50% 42%; }
 .animal-option input:checked + .animal-card .selection-dot { border: 4px solid var(--ink); }
 .animal-option input:focus-visible + .animal-card { outline: 3px solid #9a4307; outline-offset: 3px; }
 
+.answer-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+.answer-comparison > div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; }
+.answer-comparison .answer-comparison-correct { background: #e4eddb; border-color: #88a991; }
+.answer-comparison dt { color: var(--muted); font-size: .84rem; }
+.answer-comparison dd { margin: 3px 0 0; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; text-wrap: balance; }
+
 .result-photo { margin: 0 0 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; }
 .result-photo img { height: clamp(148px, 45vw, 235px); }
 .result-photo figcaption { padding: 11px 13px; }

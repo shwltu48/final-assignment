@@ -42,6 +42,7 @@ function Game() {
   const heading = useRef(null)
   const answer = round.answer
   const guesser = 3 - round.reader
+  const selectedAnimal = round.options.find((animal) => animal.id === selected)
   const correct = selected === answer.id
   const stepIndex = steps.findIndex(([step]) => step === phase)
 
@@ -157,11 +158,24 @@ function Game() {
           </form>
         )}
 
-        {phase === 'result' && (
+        {phase === 'result' && selectedAnimal && (
           <section className="stage">
             <p className="eyebrow"><span /> {correct ? '정답 · 함께 찾았어요' : '오답 · 정답을 알아봐요'}</p>
             <h1 ref={heading} tabIndex={-1}>{correct ? '사건 해결!' : '다음엔 찾을 수 있어요'}</h1>
-            <p className="lede">정답은 <strong>{answer.name}</strong>{answer.ending}.</p>
+            {correct ? (
+              <p className="lede">정답은 <strong>{answer.name}</strong>{answer.ending}.</p>
+            ) : (
+              <dl className="answer-comparison">
+                <div>
+                  <dt>내 선택</dt>
+                  <dd>{selectedAnimal.name}</dd>
+                </div>
+                <div className="answer-comparison-correct">
+                  <dt>정답</dt>
+                  <dd>{answer.name}</dd>
+                </div>
+              </dl>
+            )}
             <figure className="result-photo">
               <img src={answer.photo} className={answer.id} alt={answer.name} />
               <figcaption>
