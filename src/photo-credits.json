@@ -1,0 +1,398 @@
+{
+  "aldabra-giant-tortoise": {
+    "author": "Yotcmdr",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Giant_Tortoise.JPG"
+  },
+  "american-alligator": {
+    "author": "Postdlf",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "American_Alligator.jpg"
+  },
+  "american-lobster": {
+    "author": "OAR/National Undersea Research Program (NURP).",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Nur01521_-_Flickr_-_NOAA_Photo_Library.jpg"
+  },
+  "axolotl": {
+    "author": "Kristof Magnusson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Axolotl_Ambystoma_mexicanum_Aquarium_Zoo_Berlin,_2007.jpg"
+  },
+  "bald-eagle": {
+    "author": "USFWS/Southeast",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Adult_bald_eagle_(19175061712).jpg"
+  },
+  "blue-and-yellow-macaw": {
+    "author": "Luc Viatour",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "Ara_ararauna_Luc_Viatour.jpg"
+  },
+  "blue-whale": {
+    "author": "NOAA Photo Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
+  },
+  "bottlenose-dolphin": {
+    "author": "NASA",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Tursiops_truncatus_01-cropped.jpg"
+  },
+  "burmese-python": {
+    "author": "Tigerpython",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "Brooding_female_Python_molurus_bivittatus.jpg"
+  },
+  "capybara": {
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Capybaracropped.jpg"
+  },
+  "cheetah": {
+    "author": "AfricanConservation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Male_cheetah_facing_left_in_South_Africa.jpg"
+  },
+  "chimpanzee": {
+    "author": "© Giles Laurent, gileslaurent.com, License CC BY-SA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "common-ostrich": {
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Struthio_camelus_-_Etosha_2014_(3).jpg"
+  },
+  "common-warthog": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Southern_warthog_(Phacochoerus_africanus_sundevallii)_male.jpg"
+  },
+  "dromedary": {
+    "author": "Florian Prischl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Camelus_dromedarius_in_Nuweiba.jpg"
+  },
+  "emperor-penguin": {
+    "author": "Ian Duffy from UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg"
+  },
+  "emu": {
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Emu_1_-_Tidbinbilla.jpg"
+  },
+  "giant-clam": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Giant_clam_(Tridacna_gigas)_Michaelmas_Cay.jpg"
+  },
+  "giant-pacific-octopus": {
+    "author": "NOAA/R. N. Lea [1]",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Enteroctopus_dolfeini.jpg"
+  },
+  "giant-panda": {
+    "author": "J. Patrick Fischer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Grosser_Panda.JPG"
+  },
+  "gray-wolf": {
+    "author": "User:Mas3cf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Eurasian_wolf_2.jpg"
+  },
+  "great-horned-owl": {
+    "author": "Greg Hume",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Bubo_virginianus_06.jpg"
+  },
+  "great-white-shark": {
+    "author": "Terry Goss",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "White_shark.jpg"
+  },
+  "greater-flamingo": {
+    "author": "© Giles Laurent, gileslaurent.com, License CC BY-SA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg"
+  },
+  "green-iguana": {
+    "author": "Ianaré Sévi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Iguana_iguana_male_head.jpg"
+  },
+  "green-sea-turtle": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+  },
+  "harbour-seal": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Common_seal_(Phoca_vitulina)_2.jpg"
+  },
+  "hippopotamus": {
+    "author": "Muhammad Mahdi Karim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Portrait_Hippopotamus_in_the_water.jpg"
+  },
+  "humpback-whale": {
+    "author": "Juan Cruzado Cortés",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "Humpback_whale_breaching_off_Cabo_San_Lucas.jpg"
+  },
+  "indian-peafowl": {
+    "author": "Jebulon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Paonroue.JPG"
+  },
+  "jaguar": {
+    "author": "USFWS",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Standing_jaguar.jpg"
+  },
+  "japanese-spider-crab": {
+    "author": "Lycaon (Hans Hillewaert)",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "Macrocheira_kaempferi.jpg"
+  },
+  "koala": {
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Koala_climbing_tree.jpg"
+  },
+  "komodo-dragon": {
+    "author": "James Jolokia (james1203)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "202306_Varanus_komodoensis.jpg"
+  },
+  "leatherback-sea-turtle": {
+    "author": "U.S. Fish and Wildlife Service Southeast Region",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg"
+  },
+  "leopard": {
+    "author": "Sumeet Moghe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "African_leopard_male_(cropped).jpg"
+  },
+  "lion": {
+    "author": "© Giles Laurent, gileslaurent.com, License CC BY-SA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "mallard": {
+    "author": "This picture was realized by Richard Bartz by using a Canon EF 70-300mm f/4-5.6 IS USM Lens",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "Anas_platyrhynchos_male_female_quadrat.jpg"
+  },
+  "meerkat": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Meerkat_(Suricata_suricatta)_Tswalu.jpg"
+  },
+  "monarch-butterfly": {
+    "author": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Monarch_butterfly_(70387).jpg"
+  },
+  "mute-swan": {
+    "author": "Sanchezn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "CygneVaires.jpg"
+  },
+  "nine-banded-armadillo": {
+    "author": "Aramburu Carlos",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "Dasypus_novemcinctus_en_Zoológico_de_Paraguaná.jpg"
+  },
+  "north-island-brown-kiwi": {
+    "author": "Maungatautari Ecological Island Trust",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "TeTuatahianui.jpg"
+  },
+  "ocean-sunfish": {
+    "author": "U.S. National Oceanic and Atmospheric Administration",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Mola_mola.jpg"
+  },
+  "ocellaris-clownfish": {
+    "author": "Ritiks",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Clown_fish_in_the_Andaman_Coral_Reef.jpg"
+  },
+  "orca": {
+    "author": "Robert Pittman",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "Killerwhales_jumping.jpg"
+  },
+  "peregrine-falcon": {
+    "author": "Mykola Swarnyk",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg"
+  },
+  "plains-zebra": {
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Equus_quagga_burchellii_-_Etosha,_2014.jpg"
+  },
+  "platypus": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg"
+  },
+  "polar-bear": {
+    "author": "Alan Wilson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Polar_Bear_-_Alaska_(cropped).jpg"
+  },
+  "red-eyed-tree-frog": {
+    "author": "Red-eyed Tree Frog (Agalychnis callidryas) 3.jpg: Geoff Gallice from Gainesville, FL, USA derivative work: B kimmel",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "Red-eyed_Tree_Frog_(Agalychnis_callidryas)_1.png"
+  },
+  "red-kangaroo": {
+    "author": "Fernando Losada Rodríguez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Osphranter_rufus.002_-_Zoo_Aquarium_de_Madrid.jpg"
+  },
+  "red-panda": {
+    "author": "Mathias Appel",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "Red_Panda_(24986761703).jpg"
+  },
+  "reticulated-giraffe": {
+    "author": "Relative of Brandt Luke Zorn, most likely his father.",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "Two_Giraffes.PNG"
+  },
+  "ring-tailed-lemur": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Ring-tailed_lemur_(Lemur_catta).jpg"
+  },
+  "saltwater-crocodile": {
+    "author": "Obtained from Molly Ebersold of the St. Augustine Alligator Farm",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "SaltwaterCrocodile('Maximo').jpg"
+  },
+  "southern-cassowary": {
+    "author": "Summerdrought",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Southern_Cassowary_7071.jpg"
+  },
+  "spotted-hyena": {
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Spotted_hyena_(Crocuta_crocuta).jpg"
+  },
+  "tiger": {
+    "author": "Charles James Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg"
+  },
+  "toco-toucan": {
+    "author": "© Giles Laurent, gileslaurent.com, License CC BY-SA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "006_Toco_toucan_in_Encontro_das_Águas_State_Park_Photo_by_Giles_Laurent_(cropped).jpg"
+  },
+  "veiled-chameleon": {
+    "author": "Kupos",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Yemen_Chameleon.jpg"
+  },
+  "walrus": {
+    "author": "Nixette",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg"
+  },
+  "western-barn-owl": {
+    "author": "Steven Ward",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "Barn_Owl,_Lancashire.jpg"
+  },
+  "western-gorilla": {
+    "author": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "Male_gorilla_in_SF_zoo.jpg"
+  },
+  "whale-shark": {
+    "author": "Abe Khao Lak",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "Similan_Dive_Center_-_great_whale_shark.jpg"
+  },
+  "white-rhinoceros": {
+    "author": "Michael Seeley from Melbourne, FL, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "Southern_White_Rhinocerous_(43764179784).jpg"
+  }
+}

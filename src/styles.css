@@ -90,6 +90,10 @@ h1 {
 .primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .primary:disabled { cursor: default; color: #596357; border-color: #c6c9b7; background: #e7e9dc; box-shadow: none; }
 .intro-action { max-width: 300px; }
+.intro-roles { display: grid; max-width: 300px; margin: 0 0 16px; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+.intro-roles li { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; color: var(--muted); font-size: .88rem; }
+.intro-roles li + li { border-top: 1px solid var(--line); }
+.intro-roles strong { flex: none; color: var(--ink); }
 
 .photo-index {
   background: #28493e;
@@ -133,6 +137,7 @@ img.fox { object-position: 50% 42%; }
 .clues li span { font: bold 1rem Georgia, serif; color: #935114; text-align: center; }
 .clues li p { margin: 0; font-size: 1.09rem; font-weight: 700; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
 .handoff-mark { display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid #73917b; border-radius: 50%; color: var(--ink); background: #e3ecdb; font: 2.6rem Georgia, serif; margin-bottom: 20px; }
+.handoff h1 { word-break: keep-all; text-wrap: balance; }
 
 .animal-grid {
   min-inline-size: 0;
@@ -147,7 +152,7 @@ img.fox { object-position: 50% 42%; }
 .animal-option { display: block; cursor: pointer; }
 .animal-card { display: grid; grid-template-rows: auto 1fr; border: 2px solid #d6d2be; border-radius: 7px; overflow: hidden; background: #fffaf0; }
 .animal-card img { height: clamp(96px, 25vw, 152px); background: #e2e8d8; }
-.animal-label { min-height: 39px; padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 800; }
+.animal-label { min-height: 39px; padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow-wrap: anywhere; font-weight: 800; }
 .selection-dot { width: 15px; height: 15px; border: 1px solid #637568; border-radius: 50%; flex: none; }
 .animal-option:hover .animal-card { border-color: #678573; }
 .animal-option input:checked + .animal-card { border-color: var(--ink); background: #e4eddb; }
@@ -173,10 +178,9 @@ img.fox { object-position: 50% 42%; }
   .main { padding: 24px 20px; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 23px; }
   .intro h1 { font-size: clamp(3rem, 14vw, 4.1rem); margin-top: 10px; }
-  .desktop-break { display: none; }
   .photo-index { width: min(calc(100% - 9px), 330px); aspect-ratio: 1.55; margin-inline: auto; }
   .quick-guide li { align-items: flex-start; font-size: .73rem; }
-  .intro-action { max-width: none; }
+  .intro-action, .intro-roles { max-width: none; }
   .stage-guess .lede { margin-bottom: 14px; }
 }
 

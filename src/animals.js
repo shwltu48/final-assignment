@@ -2,18 +2,20 @@ import elephant from './photos/elephant.jpg'
 import fox from './photos/fox.jpg'
 import otter from './photos/otter.jpg'
 import penguin from './photos/penguin.jpg'
+import photoCredits from './photo-credits.json'
+import { speciesQuestions } from './species-questions'
 
-export const animals = [
+const coverAnimals = [
   {
-    id: 'penguin', name: '펭귄', photo: penguin,
-    clues: ['날개가 있지만 하늘을 날지는 못해요.', '두 발로 뒤뚱뒤뚱 걷고, 바닷속에서는 빠르게 헤엄쳐요.'],
-    fact: '사진 속 젠투펭귄은 눈 위로 이어지는 흰 띠가 특징이에요.',
+    id: 'penguin', name: '젠투펭귄', photo: penguin,
+    clues: ['눈 위의 하얀 무늬가 머리 위에서 띠처럼 이어져요.', '부리에 밝은 주황빛이 돌고, 날개를 저어 바닷속에서 헤엄쳐요.'],
+    fact: '주로 남극반도와 남극 주변 섬에서 번식해요.',
     source: 'Pygoscelis-gentoo_penguin.jpg', author: 'Dave Morris',
     license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
   },
   {
-    id: 'elephant', name: '코끼리', photo: elephant,
-    clues: ['큰 귀와 기둥처럼 굵은 다리가 있어요.', '긴 코를 손처럼 써서 먹이를 집어요.'],
+    id: 'elephant', name: '아프리카사바나코끼리', photo: elephant,
+    clues: ['아프리카의 초원에 살고 아주 큰 귀와 굵은 다리가 있어요.', '긴 코를 손처럼 써서 먹이를 집어요.'],
     fact: '코끼리는 코로 물을 빨아들인 뒤 입에 뿌려서 마셔요.',
     source: 'African_bush_elephant_(Loxodonta_africana),_Masai_Mara.jpg',
     author: 'Hobbyfotowiki', license: 'CC0 1.0',
@@ -26,13 +28,28 @@ export const animals = [
     source: 'Sea_otter.jpg', author: 'U.S. National Park Service', license: '퍼블릭 도메인(미국)',
   },
   {
-    id: 'fox', name: '여우', photo: fox,
+    id: 'fox', name: '붉은여우', photo: fox,
     clues: ['뾰족한 귀와 털이 풍성한 꼬리가 있어요.', '몸에는 붉은 털이, 귀 뒤에는 어두운 털이 나요.'],
     fact: '붉은여우는 큰 귀로 작은 동물의 움직임도 들을 수 있어요.',
     source: 'Vulpes_vulpes_face.jpg', author: 'U.S. Fish and Wildlife Service',
     license: '퍼블릭 도메인(미국)',
   },
 ]
+
+const photos = import.meta.glob('./photos/*.jpg', { eager: true, import: 'default' })
+
+export const animals = [
+  ...coverAnimals,
+  ...speciesQuestions.map((question) => ({
+    ...question,
+    ...photoCredits[question.id],
+    photo: photos[`./photos/${question.id}.jpg`],
+  })),
+].map((animal) => {
+  const lastSyllable = animal.name.charCodeAt(animal.name.length - 1)
+  const ending = (lastSyllable - 0xac00) % 28 === 0 ? '예요' : '이에요'
+  return { ...animal, ending }
+})
 
 export function commonsUrl(animal) {
   return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(animal.source)

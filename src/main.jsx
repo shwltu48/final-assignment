@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { animals, commonsUrl } from './animals'
+import { newRound } from './rounds'
 import './styles.css'
 
 const steps = [
@@ -10,20 +11,7 @@ const steps = [
   ['result', '결과 확인'],
 ]
 
-function newRound(previousAnswer, reader = 1) {
-  const candidates = animals.filter((animal) => animal.id !== previousAnswer)
-  const answer = candidates[Math.floor(Math.random() * candidates.length)]
-  const options = [...animals]
-
-  for (let position = options.length - 1; position > 0; position--) {
-    const swapPosition = Math.floor(Math.random() * (position + 1))
-    const animal = options[position]
-    options[position] = options[swapPosition]
-    options[swapPosition] = animal
-  }
-
-  return { answer, options, reader }
-}
+const coverAnimals = animals.slice(0, 4)
 
 function PhotoCredit({ animal }) {
   return (
@@ -40,7 +28,7 @@ function PhotoCredit({ animal }) {
 function PhotoIndex() {
   return (
     <div className="photo-index" aria-hidden="true">
-      {animals.map((animal) => (
+      {coverAnimals.map((animal) => (
         <img key={animal.id} src={animal.photo} className={animal.id} alt="" />
       ))}
     </div>
@@ -49,7 +37,7 @@ function PhotoIndex() {
 
 function Game() {
   const [phase, setPhase] = useState('intro')
-  const [round, setRound] = useState(() => newRound())
+  const [round, setRound] = useState(() => newRound(animals))
   const [selected, setSelected] = useState(null)
   const heading = useRef(null)
   const answer = round.answer
@@ -64,7 +52,7 @@ function Game() {
   }, [phase])
 
   function playAgain() {
-    setRound(newRound(answer.id, guesser))
+    setRound(newRound(animals, round))
     setSelected(null)
     setPhase('clue')
   }
@@ -85,7 +73,11 @@ function Game() {
             <div className="intro-copy">
               <p className="eyebrow"><span /> 2인 협동 단서 게임</p>
               <h1>동물 탐정,<br />출동!</h1>
-              <p className="lede">한 명은 단서를 읽고, 다른 한 명은<br className="desktop-break" /> 사진 속 동물을 찾아요.</p>
+              <p className="lede">동물 {animals.length}종이 기다려요.</p>
+              <ul className="intro-roles" aria-label="첫 라운드 역할" role="list">
+                <li><strong>탐정 1</strong> <span>단서를 읽고 말하기</span></li>
+                <li><strong>탐정 2</strong> <span>힌트를 듣고 사진 고르기</span></li>
+              </ul>
               <button className="primary intro-action" onClick={() => setPhase('clue')}>
                 첫 라운드 시작 <span aria-hidden="true">→</span>
               </button>
@@ -129,11 +121,11 @@ function Game() {
         {phase === 'handoff' && (
           <section className="stage handoff">
             <div className="handoff-mark" aria-hidden="true">⇄</div>
-            <p className="eyebrow"><span /> 탐정 {round.reader} → 탐정 {guesser}</p>
-            <h1 ref={heading} tabIndex={-1}>휴대폰을 넘겨요</h1>
-            <p className="lede">단서를 가렸어요. 탐정 {guesser}가 휴대폰을 받으면 아래 버튼을 눌러요.</p>
+            <p className="eyebrow"><span /> 단서 숨김</p>
+            <h1 ref={heading} tabIndex={-1}>탐정 {guesser}에게 휴대폰을 넘겨요</h1>
+            <p className="lede">휴대폰을 받았으면 아래 버튼을 눌러요.</p>
             <button className="primary" onClick={() => setPhase('guess')}>
-              선택지 보기 <span aria-hidden="true">→</span>
+              휴대폰 받았어요 <span aria-hidden="true">→</span>
             </button>
           </section>
         )}
@@ -169,7 +161,7 @@ function Game() {
           <section className="stage">
             <p className="eyebrow"><span /> {correct ? '정답 · 함께 찾았어요' : '오답 · 정답을 알아봐요'}</p>
             <h1 ref={heading} tabIndex={-1}>{correct ? '사건 해결!' : '다음엔 찾을 수 있어요'}</h1>
-            <p className="lede">정답은 <strong>{answer.name}</strong>이에요.</p>
+            <p className="lede">정답은 <strong>{answer.name}</strong>{answer.ending}.</p>
             <figure className="result-photo">
               <img src={answer.photo} className={answer.id} alt={answer.name} />
               <figcaption>
@@ -188,7 +180,7 @@ function Game() {
         <footer>
           <details className="credits">
             <summary>동물 사진 출처</summary>
-            <ul>{animals.map((animal) => (
+            <ul>{(phase === 'intro' ? coverAnimals : round.options).map((animal) => (
               <li key={animal.id}>{animal.name} · <PhotoCredit animal={animal} /></li>
             ))}</ul>
           </details>
