@@ -1,7 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { animals, commonsUrl } from './animals'
 import { newRound } from './rounds'
+import { loadCollection, loadPhotos, newId, saveGame } from './game-api'
+import { roundsPerGame, summarizeRounds } from './game-rules'
+import { Collection, GameSummary } from './game-records'
 import foxDetective from './art/fox-detective.webp'
 import './styles.css'
 
@@ -24,27 +27,93 @@ function PhotoCredit({ animal }) {
   )
 }
 
+function AnimalPhoto({ animal, remote, alt }) {
+  const [failed, setFailed] = useState(false)
+  const external = Boolean(remote && !failed)
+  return (
+    <img src={external ? remote.url : animal.photo} className={animal.id} alt={alt}
+      data-photo-source={external ? 'wikimedia' : 'local'} referrerPolicy="no-referrer"
+      onError={external ? () => setFailed(true) : undefined} />
+  )
+}
+
 function Game() {
   const [phase, setPhase] = useState('intro')
-  const [round, setRound] = useState(() => newRound(animals))
+  const [round, setRound] = useState(null)
   const [selected, setSelected] = useState(null)
+  const [gameId, setGameId] = useState(null)
+  const [rounds, setRounds] = useState([])
+  const [photoSet, setPhotoSet] = useState(null)
+  const [saving, setSaving] = useState('pending')
+  const [newDiscoveries, setNewDiscoveries] = useState([])
+  const [collection, setCollection] = useState(null)
+  const [collectionStatus, setCollectionStatus] = useState('loading')
   const heading = useRef(null)
-  const answer = round.answer
-  const guesser = 3 - round.reader
-  const selectedAnimal = round.options.find((animal) => animal.id === selected)
-  const correct = selected === answer.id
+  const answer = round?.answer
+  const guesser = round && 3 - round.reader
+  const selectedAnimal = round?.options.find((animal) => animal.id === selected)
+  const correct = selected === answer?.id
   const stepIndex = steps.findIndex(([step]) => step === phase)
+  const photos = photoSet?.round === round ? photoSet.images : {}
 
   useLayoutEffect(() => {
-    if (phase === 'intro') return
     heading.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [phase])
 
-  function playAgain() {
+  useEffect(() => {
+    if (!round) return
+    let current = true
+    loadPhotos(round.options).then((images) => {
+      if (current) setPhotoSet({ round, images })
+    }).catch(() => {
+      // Bundled photos are already available.
+    })
+    return () => { current = false }
+  }, [round])
+
+  function startGame() {
+    setGameId(newId())
+    setRounds([])
+    setSelected(null)
+    setRound(newRound(animals, round ? { ...round, reader: 2 } : undefined))
+    setPhase('clue')
+  }
+
+  function submitGuess(event) {
+    event.preventDefault()
+    if (!selectedAnimal) return
+    setRounds([...rounds, { answerId: answer.id, selectedId: selectedAnimal.id }])
+    setPhase('result')
+  }
+
+  function nextRound() {
     setRound(newRound(animals, round))
     setSelected(null)
     setPhase('clue')
+  }
+
+  async function saveCurrentGame() {
+    setPhase('summary')
+    setSaving('pending')
+    try {
+      const { newDiscoveries: ids } = await saveGame({ id: gameId, rounds })
+      setNewDiscoveries(animals.filter(({ id }) => ids.includes(id)))
+      setSaving('saved')
+    } catch {
+      setSaving('failed')
+    }
+  }
+
+  async function showCollection() {
+    setPhase('collection')
+    setCollectionStatus('loading')
+    try {
+      setCollection(await loadCollection())
+      setCollectionStatus('ready')
+    } catch {
+      setCollectionStatus('failed')
+    }
   }
 
   return (
@@ -61,7 +130,7 @@ function Game() {
         {phase === 'intro' && (
           <>
             <div className="intro-heading">
-              <h1>동물 탐정,<br /><em>출동!</em></h1>
+              <h1 ref={heading} tabIndex={-1}>동물 탐정,<br /><em>출동!</em></h1>
               <p className="lede">동물 <strong>{animals.length}종</strong>이 기다려요.</p>
             </div>
             <div className="intro-art">
@@ -72,15 +141,17 @@ function Game() {
                 <li><strong>탐정 1</strong> <span>단서를 읽고 말하기</span></li>
                 <li><strong>탐정 2</strong> <span>힌트를 듣고 사진 고르기</span></li>
               </ul>
-              <button className="primary intro-action" onClick={() => setPhase('clue')}>
+              <button className="primary intro-action" onClick={startGame}>
                 첫 라운드 시작 <span aria-hidden="true">→</span>
               </button>
+              <button className="secondary intro-collection" onClick={showCollection}>발견 도감</button>
             </div>
           </>
         )}
 
-        {phase !== 'intro' && (
+        {stepIndex >= 0 && (
           <nav aria-label="라운드 진행">
+            <p className="round-number">{roundsPerGame}라운드 중 {rounds.length + (phase === 'result' ? 0 : 1)}라운드</p>
             <ol className="progress" role="list">
               {steps.map(([step, label, icon], index) => (
                 <li key={step} data-step={index < stepIndex ? 'done' : undefined}
@@ -123,10 +194,7 @@ function Game() {
         )}
 
         {phase === 'guess' && (
-          <form className="stage stage-guess" onSubmit={(event) => {
-            event.preventDefault()
-            if (selected) setPhase('result')
-          }}>
+          <form className="stage stage-guess" onSubmit={submitGuess}>
             <p className="eyebrow"><span /> 탐정 {guesser} · 선택 담당</p>
             <h1 ref={heading} tabIndex={-1}>어떤 동물일까요?</h1>
             <p className="lede">들은 힌트와 어울리는 동물 한 마리를 골라요.</p>
@@ -137,7 +205,8 @@ function Game() {
                   <input className="visually-hidden" type="radio" name="animal" value={animal.id}
                     checked={animal.id === selected} onChange={() => setSelected(animal.id)} />
                   <span className="animal-card">
-                    <img src={animal.photo} className={animal.id} alt="" />
+                    <AnimalPhoto key={photos[animal.id]?.url ?? animal.photo}
+                      animal={animal} remote={photos[animal.id]} alt="" />
                     <span className="animal-label">{animal.name}<span className="selection-dot" aria-hidden="true" /></span>
                   </span>
                 </label>
@@ -168,16 +237,28 @@ function Game() {
               </dl>
             )}
             <figure className="result-photo">
-              <img src={answer.photo} className={answer.id} alt={answer.name} />
+              <AnimalPhoto key={photos[answer.id]?.url ?? answer.photo}
+                animal={answer} remote={photos[answer.id]} alt={answer.name} />
               <figcaption>
                 <p>{answer.fact}</p>
-                <small><PhotoCredit animal={answer} /></small>
+                <small><PhotoCredit animal={photos[answer.id] ?? answer} /></small>
               </figcaption>
             </figure>
-            <button className="primary" onClick={playAgain}>
-              역할 바꿔 한 판 더 <span aria-hidden="true">↻</span>
-            </button>
+            {rounds.length === roundsPerGame ? (
+              <button className="primary" onClick={saveCurrentGame}>최종 결과 보기 <span aria-hidden="true">→</span></button>
+            ) : (
+              <button className="primary" onClick={nextRound}>역할 바꿔 다음 라운드 <span aria-hidden="true">↻</span></button>
+            )}
           </section>
+        )}
+        {phase === 'summary' && (
+          <GameSummary score={summarizeRounds(rounds).score} discoveries={newDiscoveries}
+            saving={saving} onRetry={saveCurrentGame} onCollection={showCollection}
+            onPlay={startGame} heading={heading} />
+        )}
+        {phase === 'collection' && (
+          <Collection collection={collection} status={collectionStatus} animals={animals}
+            heading={heading} onRetry={showCollection} onHome={() => setPhase('intro')} />
         )}
       </main>
 

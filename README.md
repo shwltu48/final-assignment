@@ -2,14 +2,15 @@
 
 휴대폰 한 대를 번갈아 들고 힌트를 주고받는 2인 협동 게임입니다. 70종의 동물마다 두 가지 단서와 정답 설명이 있고, 매 라운드에는 사진 4장이 나옵니다.
 
-[첫 라운드 체험판](https://shwltu48.github.io/final-assignment/)
+[둘이서 동물 탐정 열기](https://shwltu48.github.io/final-assignment/)
 
 ## 플레이
 
 1. 단서 담당이 동물 단서 두 가지를 혼자 읽고 말로 힌트를 줍니다. 첫 라운드는 탐정 1이 단서 담당입니다.
 2. 단서를 가린 뒤 제목에 표시된 탐정에게 휴대폰을 넘깁니다. 휴대폰을 받은 탐정이 `휴대폰 받았어요`를 누릅니다.
 3. 휴대폰을 받은 탐정이 네 사진 중 하나를 고르고 정답을 확인합니다.
-4. 다시 플레이하면 두 사람의 역할이 바뀝니다.
+4. 다음 라운드마다 두 사람의 역할이 바뀝니다. 5라운드가 끝나면 최종 점수를 확인하고 발견 도감에 기록합니다.
+5. 같은 브라우저로 다시 접속하면 시작 화면의 `발견 도감`에서 모은 동물과 최근 다섯 판의 기록을 볼 수 있습니다. 도감은 브라우저별로 저장합니다.
 
 ## 실행
 
@@ -22,11 +23,25 @@ npm run dev
 
 개발 중 같은 네트워크의 휴대폰에서 접속하려면 `npm run dev -- --host`로 실행하고 터미널에 표시되는 Network 주소를 엽니다. 배포용 빌드는 `npm run build`로 생성합니다.
 
+도감과 사진 API를 로컬에서 함께 실행하려면 D1 테이블을 만든 뒤 별도 터미널에서 Worker를 실행합니다. 기본 API 주소는 `http://127.0.0.1:8787`이며, 배포 환경의 주소는 `VITE_API_BASE_URL`로 지정합니다.
+
+```sh
+npx wrangler d1 migrations apply animal-detectives --local
+npm run dev:api
+```
+
+## 배포
+
+1. Cloudflare에 로그인하고 원격 D1 마이그레이션을 적용합니다. `npx wrangler d1 migrations apply animal-detectives --remote`
+2. `npx wrangler deploy`로 Worker를 배포합니다.
+3. GitHub 저장소 Actions 변수 `ANIMAL_DETECTIVES_API_URL`에 Worker의 HTTPS 주소를 설정하고 `Publish the mobile preview` 워크플로를 실행합니다.
+
+Worker가 라운드의 사진 주소를 Wikimedia Commons에 요청합니다. 사진 API나 이미지 로드가 실패하면 포함된 사진으로 진행할 수 있습니다. DB에 저장되지 않은 판은 최종 결과 화면에서 저장을 재시도할 수 있습니다. [Cloudflare D1 마이그레이션](https://developers.cloudflare.com/d1/reference/migrations/) · [Wikimedia Imageinfo](https://www.mediawiki.org/wiki/API:Imageinfo)
+
 ## 개발 기록
 
 - [첫 버전의 모바일 화면](docs/baseline/README.md)
 - [개선 과정 영상 기록](docs/process-video-log.md)
-- 다음 개발 단계는 5라운드, 사진 API, 발견 도감을 위한 DB, 공개 배포입니다.
 
 ## 사진 출처
 

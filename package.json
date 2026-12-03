@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "wrangler dev --ip 127.0.0.1 --port 8787 --var ALLOW_LOCAL_ORIGIN:true",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -14,6 +15,12 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "^8.23.1"
+    }
   }
 }

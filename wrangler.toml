@@ -1,0 +1,12 @@
+name = "animal-detectives-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://shwltu48.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "animal-detectives"
+database_id = "2c1cc193-3c68-41e6-acc8-8d82c5b694b1"
