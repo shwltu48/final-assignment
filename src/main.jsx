@@ -2,16 +2,15 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { animals, commonsUrl } from './animals'
 import { newRound } from './rounds'
+import foxDetective from './art/fox-detective.webp'
 import './styles.css'
 
 const steps = [
-  ['clue', '단서 보기'],
-  ['handoff', '휴대폰 넘기기'],
-  ['guess', '사진 고르기'],
-  ['result', '결과 확인'],
+  ['clue', '단서 보기', '⌕'],
+  ['handoff', '폰 넘기기', '⇄'],
+  ['guess', '사진 고르기', '▧'],
+  ['result', '결과 확인', '✦'],
 ]
-
-const coverAnimals = animals.slice(0, 4)
 
 function PhotoCredit({ animal }) {
   return (
@@ -22,16 +21,6 @@ function PhotoCredit({ animal }) {
         <a href={animal.licenseUrl} target="_blank" rel="noreferrer">{animal.license}</a>
       ) : animal.license}
     </>
-  )
-}
-
-function PhotoIndex() {
-  return (
-    <div className="photo-index" aria-hidden="true">
-      {coverAnimals.map((animal) => (
-        <img key={animal.id} src={animal.photo} className={animal.id} alt="" />
-      ))}
-    </div>
   )
 }
 
@@ -59,22 +48,26 @@ function Game() {
   }
 
   return (
-    <div className="fieldbook">
+    <div className="fieldbook" data-phase={phase}>
       <header className="masthead">
         <span className="wordmark">
           <span className="brand-mark" aria-hidden="true" />
           둘이서 동물 탐정
         </span>
-        <span className="edition">한 대로 둘이 플레이</span>
+        <span className="edition">휴대폰 1대 · 2인용</span>
       </header>
 
       <main className={phase === 'intro' ? 'main intro' : 'main game'}>
         {phase === 'intro' && (
           <>
-            <div className="intro-copy">
-              <p className="eyebrow"><span /> 2인 협동 단서 게임</p>
-              <h1>동물 탐정,<br />출동!</h1>
-              <p className="lede">동물 {animals.length}종이 기다려요.</p>
+            <div className="intro-heading">
+              <h1>동물 탐정,<br /><em>출동!</em></h1>
+              <p className="lede">동물 <strong>{animals.length}종</strong>이 기다려요.</p>
+            </div>
+            <div className="intro-art">
+              <img src={foxDetective} alt="돋보기로 발자국을 살피는 여우 탐정" fetchPriority="high" />
+            </div>
+            <div className="intro-brief">
               <ul className="intro-roles" aria-label="첫 라운드 역할" role="list">
                 <li><strong>탐정 1</strong> <span>단서를 읽고 말하기</span></li>
                 <li><strong>탐정 2</strong> <span>힌트를 듣고 사진 고르기</span></li>
@@ -83,21 +76,17 @@ function Game() {
                 첫 라운드 시작 <span aria-hidden="true">→</span>
               </button>
             </div>
-            <PhotoIndex />
-            <ol className="quick-guide" aria-label="게임 순서">
-              {steps.slice(0, 3).map(([step, label], index) => (
-                <li key={step}><span aria-hidden="true">0{index + 1}</span>{label}</li>
-              ))}
-            </ol>
           </>
         )}
 
         {phase !== 'intro' && (
           <nav aria-label="라운드 진행">
-            <ol className="progress">
-              {steps.map(([step, label], index) => (
+            <ol className="progress" role="list">
+              {steps.map(([step, label, icon], index) => (
                 <li key={step} data-step={index < stepIndex ? 'done' : undefined}
-                  aria-current={step === phase ? 'step' : undefined}>{label}</li>
+                  aria-current={step === phase ? 'step' : undefined}>
+                  <span aria-hidden="true">{index < stepIndex ? '✓' : icon}</span>{label}
+                </li>
               ))}
             </ol>
           </nav>
@@ -110,7 +99,7 @@ function Game() {
             <p className="lede">탐정 {round.reader}만 화면을 보고, 상대에게 말로 힌트를 주세요.</p>
             <ol className="clues" aria-label="동물 단서">
               {answer.clues.map((clue, index) => (
-                <li key={clue}><span aria-hidden="true">0{index + 1}</span><p>{clue}</p></li>
+                <li key={clue}><span aria-hidden="true">{index + 1}</span><p>{clue}</p></li>
               ))}
             </ol>
             <button className="primary" onClick={() => setPhase('handoff')}>
@@ -121,7 +110,9 @@ function Game() {
 
         {phase === 'handoff' && (
           <section className="stage handoff">
-            <div className="handoff-mark" aria-hidden="true">⇄</div>
+            <div className="handoff-mark" aria-hidden="true">
+              <span>{round.reader}</span><b>⇢</b><span>{guesser}</span>
+            </div>
             <p className="eyebrow"><span /> 단서 숨김</p>
             <h1 ref={heading} tabIndex={-1}>탐정 {guesser}에게 휴대폰을 넘겨요</h1>
             <p className="lede">휴대폰을 받았으면 아래 버튼을 눌러요.</p>
@@ -159,7 +150,7 @@ function Game() {
         )}
 
         {phase === 'result' && selectedAnimal && (
-          <section className="stage">
+          <section className={correct ? 'stage result result-success' : 'stage result'}>
             <p className="eyebrow"><span /> {correct ? '정답 · 함께 찾았어요' : '오답 · 정답을 알아봐요'}</p>
             <h1 ref={heading} tabIndex={-1}>{correct ? '사건 해결!' : '다음엔 찾을 수 있어요'}</h1>
             {correct ? (
@@ -190,11 +181,11 @@ function Game() {
         )}
       </main>
 
-      {(phase === 'intro' || phase === 'result') && (
+      {phase === 'result' && (
         <footer>
           <details className="credits">
             <summary>동물 사진 출처</summary>
-            <ul>{(phase === 'intro' ? coverAnimals : round.options).map((animal) => (
+            <ul>{round.options.map((animal) => (
               <li key={animal.id}>{animal.name} · <PhotoCredit animal={animal} /></li>
             ))}</ul>
           </details>

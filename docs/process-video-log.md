@@ -42,3 +42,18 @@
 ## 과정 영상 구성 초안
 
 2분 20초 기준으로 첫 12초에 게임과 기준 버전을 소개한다. 이후 비교 3건에 36초씩 써서 각각 **변경 전 → 실제 AI 요청 → 변경 후 → 바꾼 이유**를 보여준다. 마지막 20초에는 수정된 휴대폰 넘기기부터 결과까지 이어서 시연한다. 제출용은 2~3분 MP4로 만들고 Claude 또는 Codex로 작성한 영상 코드를 `video/`에 커밋한다. [패들릿 과제안내](https://padlet.com/limtaehyeong/15-s025jqwfv5267xpqq43o/wish/XGyBQb3KDqM9ZL6K)
+
+## 12월 3일 어린이용 디자인 개선
+
+> 좋아, 이제 디자인을 바꾸고 싶어 평범한 AI 디자인 말고 어린이들이 즐거울 수 있는 것으로 지금 디자인은 너무 단조롭고 폰트도 지겨워 어린이들이 흥미를 갖을 수 있는 디자인으로 바꿔봐
+
+| 화면 | 바꾼 점과 이유 | 모바일 비교 |
+| --- | --- | --- |
+| 시작 | 명조 제목과 사진 모음을 둥근 주아체 제목과 여우 탐정 삽화로 바꿨다. 첫 화면에서 놀이의 주제를 보여주고, 두 탐정의 할 일과 시작 버튼을 이어서 읽을 수 있게 했다. | [변경 전](improvements/2026-12-03/start-before.png) · [변경 후](improvements/2026-12-03/start-after.png) |
+| 사진 선택 | 사진에 스티커처럼 두꺼운 테두리를 두르고 선택 시 체크를 표시했다. 색을 구별하기 어려워도 자신이 고른 사진을 알 수 있고, 위쪽에서 현재 단계를 확인할 수 있다. | [변경 전](improvements/2026-12-03/choices-before.png) · [변경 후](improvements/2026-12-03/choices-after.png) |
+
+전후 화면은 390 × 844 CSS 픽셀에서 같은 문제로 촬영했다. 단서 화면에는 번호가 붙은 메모지를, 넘기기 화면에는 두 탐정 번호와 이동 방향을 추가했다. 결과 화면의 `내 선택`과 `정답`은 서로 다른 카드로 구분했다. [주아체 원본과 라이선스](https://github.com/google/fonts/tree/main/ofl/jua) · [앱에 사용한 여우 삽화](../src/art/fox-detective.webp)
+
+### ImageGen에 입력한 여우 삽화 요청
+
+> Original illustration for a Korean elementary-school cooperative animal detective game. Wide 3:2 composition, designed for a 16:10 crop. Create a cheerful orange fox mascot wearing a teal neckerchief and small ochre explorer's cap, looking through a big round magnifying glass at three navy animal footprints on a sandy trail. Fox centered slightly right, with full face, hat, magnifier and main pawprints all in the central 75% of image. Surround it with a playful outdoors field-guide scene: simple rounded mint bushes, oversized paper leaves, a pale turquoise sky, soft grass, little wildflowers. Art direction: exceptionally charming modern children's picture-book cut-paper collage, crisp bold navy outlines, layered cut cardstock, subtle printed texture, coral orange, butter yellow, jade and mint. Flat illustrations and large clean shapes, friendly bright expression, generous breathing room. Absolutely no lettering, logo, words, watermarks, UI, cards or border. This is the illustration asset itself, not a mockup.
