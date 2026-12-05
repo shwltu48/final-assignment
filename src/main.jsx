@@ -10,7 +10,6 @@ import './styles.css'
 
 const steps = [
   ['clue', '단서 보기', '⌕'],
-  ['handoff', '폰 넘기기', '⇄'],
   ['guess', '사진 고르기', '▧'],
   ['result', '결과 확인', '✦'],
 ]
@@ -39,6 +38,7 @@ function AnimalPhoto({ animal, remote, alt }) {
 
 function Game() {
   const [phase, setPhase] = useState('intro')
+  const [resumePhase, setResumePhase] = useState(null)
   const [round, setRound] = useState(null)
   const [selected, setSelected] = useState(null)
   const [gameId, setGameId] = useState(null)
@@ -80,6 +80,18 @@ function Game() {
     setPhase('clue')
   }
 
+  function showHome() {
+    if (stepIndex >= 0 || (phase === 'summary' && saving !== 'saved')) {
+      setResumePhase(phase)
+    }
+    setPhase('intro')
+  }
+
+  function resumeGame() {
+    setPhase(resumePhase)
+    setResumePhase(null)
+  }
+
   function submitGuess(event) {
     event.preventDefault()
     if (!selectedAnimal) return
@@ -119,10 +131,11 @@ function Game() {
   return (
     <div className="fieldbook" data-phase={phase}>
       <header className="masthead">
-        <span className="wordmark">
+        <button className="wordmark" type="button" onClick={showHome}
+          disabled={phase === 'intro'} aria-label="둘이서 동물 탐정, 시작 화면으로">
           <span className="brand-mark" aria-hidden="true" />
-          둘이서 동물 탐정
-        </span>
+          <span>둘이서 동물 탐정</span>
+        </button>
         <span className="edition">휴대폰 1대 · 2인용</span>
       </header>
 
@@ -141,8 +154,8 @@ function Game() {
                 <li><strong>탐정 1</strong> <span>단서를 읽고 말하기</span></li>
                 <li><strong>탐정 2</strong> <span>힌트를 듣고 사진 고르기</span></li>
               </ul>
-              <button className="primary intro-action" onClick={startGame}>
-                첫 라운드 시작 <span aria-hidden="true">→</span>
+              <button className="primary intro-action" onClick={resumePhase ? resumeGame : startGame}>
+                {resumePhase ? '이어서 하기' : '첫 라운드 시작'} <span aria-hidden="true">→</span>
               </button>
               <button className="secondary intro-collection" onClick={showCollection}>발견 도감</button>
             </div>
@@ -173,31 +186,17 @@ function Game() {
                 <li key={clue}><span aria-hidden="true">{index + 1}</span><p>{clue}</p></li>
               ))}
             </ol>
-            <button className="primary" onClick={() => setPhase('handoff')}>
-              단서 가리고 넘기기 <span aria-hidden="true">→</span>
-            </button>
-          </section>
-        )}
-
-        {phase === 'handoff' && (
-          <section className="stage handoff">
-            <div className="handoff-mark" aria-hidden="true">
-              <span>{round.reader}</span><b>⇢</b><span>{guesser}</span>
-            </div>
-            <p className="eyebrow"><span /> 단서 숨김</p>
-            <h1 ref={heading} tabIndex={-1}>탐정 {guesser}에게 휴대폰을 넘겨요</h1>
-            <p className="lede">휴대폰을 받았으면 아래 버튼을 눌러요.</p>
             <button className="primary" onClick={() => setPhase('guess')}>
-              휴대폰 받았어요 <span aria-hidden="true">→</span>
+              단서 가리고 넘기기 <span aria-hidden="true">→</span>
             </button>
           </section>
         )}
 
         {phase === 'guess' && (
           <form className="stage stage-guess" onSubmit={submitGuess}>
-            <p className="eyebrow"><span /> 탐정 {guesser} · 선택 담당</p>
+            <p className="eyebrow"><span /> 탐정 {guesser} · 사진 고르기</p>
             <h1 ref={heading} tabIndex={-1}>어떤 동물일까요?</h1>
-            <p className="lede">들은 힌트와 어울리는 동물 한 마리를 골라요.</p>
+            <p className="lede">휴대폰을 받았다면 힌트에 맞는 사진을 골라요.</p>
             <fieldset className="animal-grid">
               <legend className="visually-hidden">동물 선택지</legend>
               {round.options.map((animal) => (
@@ -258,7 +257,7 @@ function Game() {
         )}
         {phase === 'collection' && (
           <Collection collection={collection} status={collectionStatus} animals={animals}
-            heading={heading} onRetry={showCollection} onHome={() => setPhase('intro')} />
+            heading={heading} onRetry={showCollection} onHome={showHome} />
         )}
       </main>
 

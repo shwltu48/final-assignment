@@ -50,15 +50,24 @@ img { display: block; max-width: 100%; }
   border-bottom: 2px solid var(--ink);
   border-radius: 27px 27px 0 0;
   background: #fff1cc;
-  padding: 13px clamp(20px, 4vw, 44px);
+  padding: 6px clamp(20px, 4vw, 44px);
 }
 .wordmark {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
   font: 1.2rem/1.2 var(--display);
+  text-align: left;
   word-break: keep-all;
 }
+.wordmark:disabled { cursor: default; }
+.wordmark:not(:disabled) > span:last-child { text-decoration: underline; text-underline-offset: .18em; }
 .edition {
   text-align: right;
   word-break: keep-all;
@@ -182,13 +191,12 @@ h1 {
 
 .game { max-width: 760px; margin-inline: auto; }
 .fieldbook[data-phase='clue'] { --phase-tint: #ffe292; }
-.fieldbook[data-phase='handoff'] { --phase-tint: #ffddc2; }
 .fieldbook[data-phase='guess'] { --phase-tint: #cbecf6; }
 .fieldbook[data-phase='result'] { --phase-tint: #c7edd4; }
 .round-number { margin: 0 0 8px; font: 1.13rem/1.2 var(--display); }
 .progress {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
   list-style: none;
   margin: 0 0 17px;
@@ -244,24 +252,6 @@ h1 {
   transform: rotate(-8deg);
 }
 .clues li p { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-.handoff { text-align: center; background: #fff2e6; }
-.handoff h1 { text-wrap: balance; }
-.handoff-mark { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 4px 0 19px; }
-.handoff-mark span {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  aspect-ratio: 1;
-  border: 2px solid var(--ink);
-  border-radius: 17px;
-  background: var(--mint);
-  font: 2.2rem/1 var(--display);
-  box-shadow: 2px 3px 0 var(--ink);
-  transform: rotate(-8deg);
-}
-.handoff-mark span:last-child { background: var(--yellow); transform: rotate(8deg); }
-.handoff-mark b { font: 900 1.9rem/1 system-ui, sans-serif; }
-
 .animal-grid {
   min-inline-size: 0;
   border: 0;
@@ -346,7 +336,7 @@ img.fox { object-position: 50% 42%; }
 
 @media (max-width: 650px) {
   .fieldbook { width: 100%; min-height: 100svh; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
-  .masthead { padding: 11px 17px; border-radius: 0; }
+  .masthead { padding: 5px 17px; border-radius: 0; }
   .wordmark { font-size: 1.13rem; }
   .edition { font-size: .69rem; }
   .main { padding: 20px 16px 23px; }
