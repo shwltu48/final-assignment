@@ -52,3 +52,11 @@ export async function loadPhotos(animals) {
   })
   return images
 }
+
+export async function loadCluePhoto(animalId, signal) {
+  const { image } = await request(`clue-photo?${new URLSearchParams({ animalId })}`, {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(4800)]),
+  })
+  if (!image?.url) throw new Error('Missing clue photo')
+  return image
+}

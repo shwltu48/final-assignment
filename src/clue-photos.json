@@ -1,0 +1,632 @@
+{
+  "penguin": {
+    "scientificName": "Pygoscelis papua",
+    "source": "Nesting_Gentoos_(31240859943).jpg",
+    "author": "Paul Balfe",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "눈 위에서 이어지는 흰 띠를 찾아볼까요?",
+    "alt": "눈 위에 하얀 띠가 있는 젠투펭귄"
+  },
+  "elephant": {
+    "scientificName": "Loxodonta africana",
+    "source": "016c_Desert-adapted_elephant_dust_bathing_in_Damaraland_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "머리 옆에 펼쳐진 커다란 귀를 찾아볼까요?",
+    "alt": "옆모습에서 넓게 펼쳐진 귀가 보이는 아프리카사바나코끼리"
+  },
+  "otter": {
+    "scientificName": "Enhydra lutris",
+    "source": "Southern_sea_otter_(14534387748).jpg",
+    "author": "Pacific Southwest Region USFWS from Sacramento, US",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "등을 물에 대고 어떻게 떠 있는지 살펴볼까요?",
+    "alt": "물 위에 등을 대고 떠 있는 해달"
+  },
+  "fox": {
+    "scientificName": "Vulpes vulpes",
+    "source": "Vulpes_vulpes_Mallnitz_01.jpg",
+    "author": "Uoaei1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "귀 끝이 얼마나 뾰족한지 살펴볼까요?",
+    "alt": "뾰족한 귀가 보이는 붉은여우"
+  },
+  "lion": {
+    "scientificName": "Panthera leo",
+    "source": "A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun,_surrounded_by_natural_forest..jpg",
+    "author": "MPjunglesafari",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "수사자의 목을 둘러싼 갈기를 찾아볼까요?",
+    "alt": "목 둘레에 갈기가 난 수사자"
+  },
+  "tiger": {
+    "scientificName": "Panthera tigris",
+    "source": "Tiger-kanha-.jpg",
+    "author": "Davidvraju",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "observation": "주황빛 털에서 검은 줄무늬를 찾아볼까요?",
+    "alt": "주황빛 털에 검은 줄무늬가 있는 호랑이"
+  },
+  "polar-bear": {
+    "scientificName": "Ursus maritimus",
+    "source": "Polar_Bear_imported_from_iNaturalist_photo_35085101_on_1_January_2024.jpg",
+    "author": "(c) J Straka, some rights reserved (CC BY)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "observation": "곰의 털이 어떤 색으로 보이나요?",
+    "alt": "하얗게 보이는 털을 가진 북극곰"
+  },
+  "giant-panda": {
+    "scientificName": "Ailuropoda melanoleuca",
+    "source": "ジャイアントパンダ5E2F887A-1C52-4083-9919-77CF8DFD06DE.jpg",
+    "author": "Hayatokakumoto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "눈 주변과 귀에는 어떤 색이 보이나요?",
+    "alt": "눈 주변과 귀가 검은 자이언트판다"
+  },
+  "red-panda": {
+    "scientificName": "Ailurus fulgens",
+    "source": "Red_Panda7.jpg",
+    "author": "Mildeep",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "긴 꼬리에서 고리 모양 무늬를 찾아볼까요?",
+    "alt": "꼬리에 고리 무늬가 있는 레서판다"
+  },
+  "reticulated-giraffe": {
+    "scientificName": "Giraffa reticulata",
+    "source": "Giraffa_reticulata_357280194.jpg",
+    "author": "Gary T. Leavens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "갈색 무늬 사이의 그물 같은 선을 찾아볼까요?",
+    "alt": "갈색 무늬 사이에 밝은 그물 모양 선이 있는 그물무늬기린"
+  },
+  "plains-zebra": {
+    "scientificName": "Equus quagga",
+    "source": "Burchell's_Zebra_Image_02.jpg",
+    "author": "Timothy Akolamazima",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "몸을 따라 검은 줄과 흰 줄이 어떻게 이어지나요?",
+    "alt": "검고 흰 줄무늬가 보이는 평원얼룩말"
+  },
+  "hippopotamus": {
+    "scientificName": "Hippopotamus amphibius",
+    "source": "Hippo_pod_edit.jpg",
+    "author": "Paul Maritz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "observation": "하마의 눈과 콧구멍은 머리 어디에 있나요?",
+    "alt": "눈과 콧구멍이 머리 위쪽에 있는 하마"
+  },
+  "white-rhinoceros": {
+    "scientificName": "Ceratotherium simum",
+    "source": "108_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "코 위의 뿔 두 개 중 어느 쪽이 더 긴가요?",
+    "alt": "코에 앞뒤로 길이가 다른 뿔이 달린 흰코뿔소"
+  },
+  "common-warthog": {
+    "scientificName": "Phacochoerus africanus",
+    "source": "Facocero_común_(Phacochoerus_africanus),_parque_nacional_de_Zambeze,_Zimbabue,_2018-07-28,_DD_01.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "입 옆으로 튀어나온 굽은 엄니를 찾아볼까요?",
+    "alt": "입 옆에 굽은 엄니가 보이는 혹멧돼지"
+  },
+  "cheetah": {
+    "scientificName": "Acinonyx jubatus",
+    "source": "Animals_in_Zambia_16.jpg",
+    "author": "Jae zambia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "눈 안쪽에서 입 쪽으로 내려오는 검은 선을 찾아볼까요?",
+    "alt": "눈 아래의 검은 선이 드러난 치타"
+  },
+  "leopard": {
+    "scientificName": "Panthera pardus",
+    "source": "Leopard_jp.jpg",
+    "author": "Nkunda102",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "observation": "몸에서 꽃 모양의 검은 고리를 찾아볼까요?",
+    "alt": "털에 검은 고리 무늬가 있는 표범"
+  },
+  "jaguar": {
+    "scientificName": "Panthera onca",
+    "source": "Panthera_onca_PyS.jpg",
+    "author": "Paraguay Salvaje",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "검은 고리 무늬 안에도 작은 점이 보이나요?",
+    "alt": "고리 안에 작은 검은 점이 보이는 재규어"
+  },
+  "gray-wolf": {
+    "scientificName": "Canis lupus",
+    "source": "Wolves_(53022672910).jpg",
+    "author": "Jennifer C.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "길쭉한 주둥이와 끝이 뾰족한 귀를 찾아볼까요?",
+    "alt": "길쭉한 주둥이와 뾰족한 귀가 보이는 회색늑대"
+  },
+  "spotted-hyena": {
+    "scientificName": "Crocuta crocuta",
+    "source": "Hiena_manchada_(Crocuta_crocuta),_parque_nacional_de_Tarangire,_Tanzania,_2024-05-25,_DD_25.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "갈색 털에 퍼진 검은 반점을 찾아볼까요?",
+    "alt": "몸에 검은 반점이 퍼져 있는 점박이하이에나"
+  },
+  "meerkat": {
+    "scientificName": "Suricata suricatta",
+    "source": "Meerkat_(Suricata_suricatta)_with_3_young.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "어느 다리로 서서 주변을 살피고 있나요?",
+    "alt": "두 뒷발로 서 있는 미어캣"
+  },
+  "ring-tailed-lemur": {
+    "scientificName": "Lemur catta",
+    "source": "Ring-tailed_lemur_(Lemur_catta)_2.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "긴 꼬리에 어떤 색의 고리가 번갈아 나오나요?",
+    "alt": "꼬리에 검고 흰 고리 무늬가 있는 알락꼬리여우원숭이"
+  },
+  "western-gorilla": {
+    "scientificName": "Gorilla gorilla",
+    "source": "Cameroon_gorilla.jpg",
+    "author": "MCAMERFİLS",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "몸에 비해 팔이 얼마나 길어 보이나요?",
+    "alt": "넓은 어깨와 긴 팔이 보이는 서부고릴라"
+  },
+  "chimpanzee": {
+    "scientificName": "Pan troglodytes",
+    "source": "016_Alpha_male_chimpanzee_walking_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+    "author": "© Giles Laurent, gileslaurent.com, License CC BY-SA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "얼굴과 팔 중 어느 쪽에 털이 더 적게 보이나요?",
+    "alt": "얼굴에 털이 적고 팔에 털이 있는 침팬지"
+  },
+  "koala": {
+    "scientificName": "Phascolarctos cinereus",
+    "source": "Koala_eating.JPG",
+    "author": "Dinkum",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "observation": "둥근 털귀와 검은 코를 찾아볼까요?",
+    "alt": "털이 난 둥근 귀와 검은 코가 보이는 코알라"
+  },
+  "red-kangaroo": {
+    "scientificName": "Osphranter rufus",
+    "source": "Gfp-red-kangaroos.jpg",
+    "author": "Yinan Chen",
+    "license": "Public Domain",
+    "licenseUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+    "observation": "큰 뒷발과 굵고 긴 꼬리를 찾아볼까요?",
+    "alt": "큰 뒷발과 긴 꼬리가 보이는 붉은캥거루"
+  },
+  "platypus": {
+    "scientificName": "Ornithorhynchus anatinus",
+    "source": "Hobart_Rivulet_Platypus.jpg",
+    "author": "PeteWalsh13",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "오리 부리처럼 넓적한 주둥이를 찾아볼까요?",
+    "alt": "넓적한 주둥이가 보이는 오리너구리"
+  },
+  "capybara": {
+    "scientificName": "Hydrochoerus hydrochaeris",
+    "source": "028_Capybara_and_Pink_Ipê_trees_in_Encontro_das_Águas_State_Park_Photo_by_Giles_Laurent.jpg",
+    "author": "© Giles Laurent, gileslaurent.com, License CC BY-SA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "카피바라의 몸통은 어떤 모양으로 보이나요?",
+    "alt": "둥글고 넓적한 몸통을 가진 카피바라"
+  },
+  "nine-banded-armadillo": {
+    "scientificName": "Dasypus novemcinctus",
+    "source": "Nine-banded_Armadillo._Dasypus_novemcinctus._-_Flickr_-_gailhampshire.jpg",
+    "author": "gailhampshire from Cradley, Malvern, U.K",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "등의 갑옷이 여러 띠로 나뉜 곳을 찾아볼까요?",
+    "alt": "등 갑옷에 여러 줄의 띠가 보이는 아홉띠아르마딜로"
+  },
+  "dromedary": {
+    "scientificName": "Camelus dromedarius",
+    "source": "07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg",
+    "author": "Jjron",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "observation": "낙타의 등에 혹이 몇 개 보이나요?",
+    "alt": "등에 혹이 하나인 단봉낙타"
+  },
+  "emperor-penguin": {
+    "scientificName": "Aptenodytes forsteri",
+    "source": "CSIRO_ScienceImage_7605_penguin.jpg",
+    "author": "CSIRO",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "observation": "검은 머리 옆과 목의 노란빛을 찾아볼까요?",
+    "alt": "머리 옆과 목에 노란 무늬가 보이는 황제펭귄"
+  },
+  "common-ostrich": {
+    "scientificName": "Struthio camelus",
+    "source": "West_Coast_National_Park,_Western_Cape_(43960348702).jpg",
+    "author": "flowcomm",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "길쭉한 목과 다리를 찾아볼까요?",
+    "alt": "목과 다리가 긴 타조"
+  },
+  "emu": {
+    "scientificName": "Dromaius novaehollandiae",
+    "source": "Emu_(Dromaius_novaehollandiae)_(8079571419).jpg",
+    "author": "Ron Knight from Seaford, East Sussex, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "회갈색 깃털이 어떤 느낌으로 보이나요?",
+    "alt": "회갈색 깃털이 헝클어진 듯 보이는 에뮤"
+  },
+  "southern-cassowary": {
+    "scientificName": "Casuarius casuarius",
+    "source": "K3G0220.jpg",
+    "author": "Julio leite photos",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "파란 목과 머리 위의 돌기를 찾아볼까요?",
+    "alt": "파란 목과 머리 위 돌기가 보이는 남부화식조"
+  },
+  "north-island-brown-kiwi": {
+    "scientificName": "Apteryx mantelli",
+    "source": "Karuwai_at_August_2005_Health_Check.JPG",
+    "author": "AnonymousUnknown author",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "갈색 깃털 사이에서 기다란 부리를 찾아볼까요?",
+    "alt": "갈색 깃털과 길고 가느다란 부리가 보이는 북섬갈색키위"
+  },
+  "bald-eagle": {
+    "scientificName": "Haliaeetus leucocephalus",
+    "source": "20240905_bald_eagle_south_meadows_PD202813.jpg",
+    "author": "Paul Danese",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "하얀 머리와 갈색 몸을 비교해 볼까요?",
+    "alt": "하얀 머리와 갈색 몸을 가진 어른 흰머리수리"
+  },
+  "peregrine-falcon": {
+    "scientificName": "Falco peregrinus",
+    "source": "Peregrine_falcon_portrait.jpg",
+    "author": "Dhairya dixit",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "눈 아래에 검은 수염처럼 보이는 무늬를 찾아볼까요?",
+    "alt": "눈 아래 검은 줄무늬가 보이는 매"
+  },
+  "western-barn-owl": {
+    "scientificName": "Tyto alba",
+    "source": "Tyto_alba_ssp_guttata_in_Predjama_Slovenia_IMG_9403.jpg",
+    "author": "Bjoertvedt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "얼굴 테두리가 어떤 모양인지 살펴볼까요?",
+    "alt": "밝은 하트 모양 얼굴이 보이는 가면올빼미"
+  },
+  "great-horned-owl": {
+    "scientificName": "Bubo virginianus",
+    "source": "Great_Horned_Owl_(4502919610).jpg",
+    "author": "Justin Warner from Burlington, ON, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "observation": "머리 위에 뿔처럼 솟은 깃털을 찾아볼까요?",
+    "alt": "머리 위에 두 깃털 다발이 솟아 있는 큰뿔부엉이"
+  },
+  "greater-flamingo": {
+    "scientificName": "Phoenicopterus roseus",
+    "source": "Flamenco_común_(Phoenicopterus_roseus),_parque_nacional_de_Amboseli,_Kenia,_2024-05-22,_DD_35.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "연분홍 몸 아래의 길고 가느다란 다리를 찾아볼까요?",
+    "alt": "연분홍 몸과 긴 다리가 보이는 큰홍학"
+  },
+  "mallard": {
+    "scientificName": "Anas platyrhynchos",
+    "source": "20260414_mallard_beaver_brook_open_space_PD04995.jpg",
+    "author": "Paul Danese",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "수컷의 초록빛 머리 아래에서 흰 띠를 찾아볼까요?",
+    "alt": "초록 머리와 흰 목띠가 보이는 수컷 청둥오리"
+  },
+  "mute-swan": {
+    "scientificName": "Cygnus olor",
+    "source": "Octombrie_Parcul_IOR_7.jpg",
+    "author": "Babu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "주황빛 부리의 밑동에 있는 검은 혹을 찾아볼까요?",
+    "alt": "주황빛 부리 밑동에 검은 혹이 보이는 혹고니"
+  },
+  "blue-and-yellow-macaw": {
+    "scientificName": "Ara ararauna",
+    "source": "Ara_ararauna_(Guacamaya_azul_y_amarilla)_(14457632269).jpg",
+    "author": "Alejandro Bayer Tamayo from Armenia, Colombia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "observation": "등과 가슴의 색이 어떻게 다른가요?",
+    "alt": "파란 등과 노란 가슴이 보이는 청황금강앵무"
+  },
+  "toco-toucan": {
+    "scientificName": "Ramphastos toco",
+    "source": "Toco_Toucan_(Ramphastos_toco)_-_48153967707.jpg",
+    "author": "Bernard DUPONT",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "observation": "주황빛 부리가 머리에 비해 얼마나 커 보이나요?",
+    "alt": "크고 주황빛인 부리가 보이는 토코투칸"
+  },
+  "indian-peafowl": {
+    "scientificName": "Pavo cristatus",
+    "source": "Peacock_2026-05-09_IZE-126.jpg",
+    "author": "This image was created by Zachi Evenor צחי אבנור (see Flickr, DeviantArt) and is released under Creative Commons CC-BY-SA license. When using this image credit it to Zachi Evenor (in Hebrew for use in Israel: צחי אבנור). Please avoid using these images in an abusive or offensive manner. Please link to the original image on Wikimedia Commons or Flickr or DeviantArt if possible. For more free to use images visit Category:Photographs by Zachi Evenor. For non-free images visit Flickr: https://www.flickr.com/photos/zachievenor . For non-free artworks vist DeviantArt: https://www.deviantart.com/zachievenor/gallery Enjoy this image :) This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license. You are free: to share – to copy, distribute and transmit the work to remix – to adapt the work Under the following conditions: attribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. share alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/4.0CC BY-SA 4.0 Creative Commons Attribution-Share Alike 4.0 truetrue",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "수컷의 목에서 반짝이는 파란색을 찾아볼까요?",
+    "alt": "반짝이는 파란 목이 보이는 수컷 인도공작"
+  },
+  "green-iguana": {
+    "scientificName": "Iguana iguana",
+    "source": "Legvan_2.JPG",
+    "author": "Joze skerget",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "observation": "목과 등에 줄지어 솟은 비늘을 찾아볼까요?",
+    "alt": "목과 등에 뾰족한 비늘이 줄지어 있는 그린이구아나"
+  },
+  "komodo-dragon": {
+    "scientificName": "Varanus komodoensis",
+    "source": "Komodo_dragon_(Varanus_komodoensis).jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "입 밖으로 나온 혀의 끝을 살펴볼까요?",
+    "alt": "혀를 내밀어 두 갈래로 갈라진 끝이 보이는 코모도왕도마뱀"
+  },
+  "veiled-chameleon": {
+    "scientificName": "Chamaeleo calyptratus",
+    "source": "Jemenchamaeleo_maennchen.jpg",
+    "author": "Macgoofy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "observation": "머리 위에서 투구처럼 솟은 부분을 찾아볼까요?",
+    "alt": "머리 위로 투구 모양이 솟은 베일드카멜레온"
+  },
+  "american-alligator": {
+    "scientificName": "Alligator mississippiensis",
+    "source": "Alligator_mississippiensis_(American_alligator)_2_(15725673711).jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "주둥이 끝의 넓고 둥근 모양을 살펴볼까요?",
+    "alt": "주둥이 끝이 넓고 둥근 미시시피악어"
+  },
+  "saltwater-crocodile": {
+    "scientificName": "Crocodylus porosus",
+    "source": "Crocodylus_porosus_-_Wilhelma.jpg",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "observation": "눈에서 코 쪽으로 이어진 긴 주둥이를 살펴볼까요?",
+    "alt": "눈에서 코 쪽으로 주둥이가 길게 뻗은 바다악어"
+  },
+  "green-sea-turtle": {
+    "scientificName": "Chelonia mydas",
+    "source": "Green_turtle_in_Kona_2008.jpg",
+    "author": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "observation": "앞다리와 뒷다리 중 어느 쪽 지느러미가 더 긴가요?",
+    "alt": "긴 앞지느러미가 보이는 푸른바다거북"
+  },
+  "leatherback-sea-turtle": {
+    "scientificName": "Dermochelys coriacea",
+    "source": "Penyu_Belimbing_(Dermochelys_coriacea).jpg",
+    "author": "Ghofar Ismail Putra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "등 위로 머리에서 꼬리 쪽까지 이어지는 줄을 찾아볼까요?",
+    "alt": "등에 세로로 여러 줄의 능선이 보이는 어린 장수거북"
+  },
+  "aldabra-giant-tortoise": {
+    "scientificName": "Aldabrachelys gigantea",
+    "source": "Tortuga_gigante_de_Aldabra_(Aldabrachelys_gigantea),_isla_Changuu,_Tanzania,_2024-05-31,_DD_08.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "둥근 등딱지 아래 기둥처럼 생긴 다리를 찾아볼까요?",
+    "alt": "둥근 등딱지와 굵은 다리가 보이는 알다브라코끼리거북"
+  },
+  "burmese-python": {
+    "scientificName": "Python bivittatus",
+    "source": "Python_molurus_bivittatus_Ile_aux_Serpents_201108_2.jpg",
+    "author": "Vassil",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "황갈색 몸 위의 짙은 갈색 무늬를 찾아볼까요?",
+    "alt": "몸에 짙은 갈색 무늬가 이어진 버마비단뱀"
+  },
+  "axolotl": {
+    "scientificName": "Ambystoma mexicanum",
+    "source": "Axolotl.jpg",
+    "author": "Erzengel",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "머리 양옆의 깃털 같은 아가미를 찾아볼까요?",
+    "alt": "머리 양옆에 깃털 같은 아가미가 보이는 아홀로틀"
+  },
+  "red-eyed-tree-frog": {
+    "scientificName": "Agalychnis callidryas",
+    "source": "Red_eyed_tree_frog_edit2.jpg",
+    "author": "Careyjamesbalboa (Carey James Balboa)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "초록 몸에서 크고 붉은 눈을 찾아볼까요?",
+    "alt": "초록 몸에 붉은 눈이 보이는 붉은눈청개구리"
+  },
+  "humpback-whale": {
+    "scientificName": "Megaptera novaeangliae",
+    "source": "Humpback_whale_(Megaptera_novaeangliae)_calf_Moorea_2.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "몸 옆에서 길게 뻗은 가슴지느러미를 찾아볼까요?",
+    "alt": "몸 옆의 긴 가슴지느러미가 보이는 혹등고래"
+  },
+  "blue-whale": {
+    "scientificName": "Balaenoptera musculus",
+    "source": "Blue_Whale_001_noaa_body_color.jpg",
+    "author": "NOAA Fisheries (TBjornstad 11:20, 18 April 2007 (UTC))",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "고래의 몸에서 어떤 푸른 회색빛이 보이나요?",
+    "alt": "푸른 회색빛 몸이 보이는 대왕고래"
+  },
+  "orca": {
+    "scientificName": "Orcinus orca",
+    "source": "Anim1083_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "author": "Shannon Rankin, NOAA/NMFS/SWFSC.",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "물 밖으로 높이 솟은 등지느러미를 찾아볼까요?",
+    "alt": "물 위로 높은 등지느러미를 내민 범고래"
+  },
+  "bottlenose-dolphin": {
+    "scientificName": "Tursiops truncatus",
+    "source": "Dolphin,2007-4-13_(cropped).jpg",
+    "author": "The Pug Father",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "회색 몸 앞에서 병목처럼 길어진 주둥이를 찾아볼까요?",
+    "alt": "앞으로 길게 뻗은 주둥이가 보이는 큰돌고래"
+  },
+  "walrus": {
+    "scientificName": "Odobenus rosmarus",
+    "source": "Noaa-walrus22.jpg",
+    "author": "Captain Budd Christman, NOAA Corps",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "입 아래로 내려온 엄니 두 개를 찾아볼까요?",
+    "alt": "아래로 길게 뻗은 두 엄니가 보이는 바다코끼리"
+  },
+  "harbour-seal": {
+    "scientificName": "Phoca vitulina",
+    "source": "Close-up_portrait_of_a_harbor_seal,_Children's_Pool_Beach,_San_Diego,_California.jpg",
+    "author": "Christian David",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "회색이나 갈색 몸에 퍼진 작은 반점을 찾아볼까요?",
+    "alt": "몸에 작은 반점이 퍼져 있는 잔점박이물범"
+  },
+  "great-white-shark": {
+    "scientificName": "Carcharodon carcharias",
+    "source": "Great_White_Shark_(14730804377).jpg",
+    "author": "Elias Levy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "등과 배 중 어느 쪽이 더 밝게 보이나요?",
+    "alt": "회색 등과 밝은 배가 보이는 백상아리"
+  },
+  "whale-shark": {
+    "scientificName": "Rhincodon typus",
+    "source": "Whale_shark_Georgia_aquarium.jpg",
+    "author": "User:Zac Wolf (original), en:User:Stefan (cropping)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "observation": "등을 따라 퍼진 밝은 점무늬를 찾아볼까요?",
+    "alt": "등에 밝은 점무늬가 퍼진 고래상어"
+  },
+  "ocellaris-clownfish": {
+    "scientificName": "Amphiprion ocellaris",
+    "source": "Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg",
+    "author": "Nick Hobgood",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "observation": "주황색 몸에서 하얀 띠를 몇 개 찾을 수 있나요?",
+    "alt": "주황색 몸을 가로지르는 흰 띠가 보이는 흰동가리"
+  },
+  "ocean-sunfish": {
+    "scientificName": "Mola mola",
+    "source": "Mola_mola_Italy.jpg",
+    "author": "Andrea Peiser",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "observation": "몸의 둥근 모양과 짧아 보이는 꼬리를 살펴볼까요?",
+    "alt": "옆으로 납작하고 꼬리가 짧아 보이는 개복치"
+  },
+  "giant-pacific-octopus": {
+    "scientificName": "Enteroctopus dofleini",
+    "source": "Giant_Pacific_octopus_in_Ucluelet_Aquarium.jpg",
+    "author": "Kevstan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "팔 아래쪽의 동그란 빨판을 찾아볼까요?",
+    "alt": "팔과 동그란 빨판이 보이는 태평양대문어"
+  },
+  "giant-clam": {
+    "scientificName": "Tridacna gigas",
+    "source": "Giant_clam_or_Tridacna_gigas.jpg",
+    "author": "Janderk",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "observation": "두 껍데기의 물결 모양 가장자리를 찾아볼까요?",
+    "alt": "물결 모양 껍데기 가장자리가 보이는 대왕조개"
+  },
+  "japanese-spider-crab": {
+    "scientificName": "Macrocheira kaempferi",
+    "source": "Japanese_spider_crab_(15340536895).jpg",
+    "author": "Takashi Hososhima from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "observation": "몸통과 다리 중 어느 쪽이 훨씬 길어 보이나요?",
+    "alt": "작은 몸통에 매우 긴 다리가 뻗은 일본거미게"
+  },
+  "american-lobster": {
+    "scientificName": "Homarus americanus",
+    "source": "American_lobster,_Homarus_americanus_in_Newfoundland,_Canada_(20563012093).jpg",
+    "author": "Derek Keats from Johannesburg, South Africa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "observation": "몸 앞에 있는 커다란 집게 두 개를 찾아볼까요?",
+    "alt": "큰 집게발이 두 개 보이는 미국바닷가재"
+  },
+  "monarch-butterfly": {
+    "scientificName": "Danaus plexippus",
+    "source": "Monarch_Butterfly_NBG_LR.jpg",
+    "author": "PumpkinSky",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "observation": "주황색 날개에서 검은 선과 가장자리의 흰 점을 찾아볼까요?",
+    "alt": "날개에 검은 줄과 흰 점이 보이는 제왕나비"
+  }
+}

@@ -1,4 +1,5 @@
 import { photoSources } from '../src/photo-sources.js'
+import cluePhotoSources from '../src/clue-photos.json'
 import { roundsPerGame, summarizeRounds } from '../src/game-rules.js'
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -68,6 +69,44 @@ async function saveGame(request, db, bookKey) {
   })
 }
 
+const normalizeTitle = (title) => title.replaceAll('_', ' ')
+
+async function wikimediaPhotos(entries) {
+  const titles = new Map(entries.map(([id, photo]) => [normalizeTitle(`File:${photo.source}`), id]))
+  const wiki = new URL('https://commons.wikimedia.org/w/api.php')
+  wiki.search = new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo',
+    iiprop: 'url', iiurlwidth: '500', titles: [...titles.keys()].join('|'),
+  })
+  const upstream = await fetch(wiki, {
+    headers: { 'User-Agent': wikiAgent, 'Api-User-Agent': wikiAgent },
+    signal: AbortSignal.timeout(3500),
+  })
+  if (!upstream.ok) throw new Error(`Wikimedia returned ${upstream.status}`)
+  const { query } = await upstream.json()
+  if (!query?.pages) throw new Error('Wikimedia returned no pages')
+
+  const thumbnails = new Map()
+  for (const page of query.pages) {
+    const id = titles.get(normalizeTitle(page.title))
+    const thumbnail = page.imageinfo?.[0]?.thumburl
+    if (id && /^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//.test(thumbnail ?? '')) {
+      thumbnails.set(id, thumbnail)
+    }
+  }
+  return Object.fromEntries(entries
+    .filter(([id]) => thumbnails.has(id))
+    .map(([id, photo]) => [id, { ...photo, url: thumbnails.get(id) }]))
+}
+
+function photoResponse(context, cacheKey, body, cacheable = true) {
+  const response = Response.json(body, {
+    headers: { 'Cache-Control': cacheable ? 'public, max-age=86400' : 'no-store' },
+  })
+  if (cacheable) context.waitUntil(caches.default.put(cacheKey, response.clone()).catch(() => {}))
+  return response
+}
+
 async function photos(url, context) {
   const ids = [...new Set((url.searchParams.get('ids') ?? '').split(','))].sort()
   if (ids.length > 4 || !ids.every(knownAnimal)) {
@@ -79,41 +118,34 @@ async function photos(url, context) {
   const cached = await caches.default.match(cacheKey)
   if (cached) return cached
 
-  const normalizeTitle = (title) => title.replaceAll('_', ' ')
-  const titles = new Map(ids.map((id) => [normalizeTitle(`File:${photoSources[id].source}`), id]))
-  const wiki = new URL('https://commons.wikimedia.org/w/api.php')
-  wiki.search = new URLSearchParams({
-    action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo',
-    iiprop: 'url', iiurlwidth: '500', titles: [...titles.keys()].join('|'),
-  })
   try {
-    const upstream = await fetch(wiki, {
-      headers: {
-        'User-Agent': wikiAgent,
-        'Api-User-Agent': wikiAgent,
-      },
-      signal: AbortSignal.timeout(3500),
-    })
-    if (!upstream.ok) throw new Error(`Wikimedia returned ${upstream.status}`)
-    const { query } = await upstream.json()
-    if (!query?.pages) throw new Error('Wikimedia returned no pages')
-    const images = {}
-    for (const page of query.pages) {
-      const id = titles.get(normalizeTitle(page.title))
-      const thumbnail = page.imageinfo?.[0]?.thumburl
-      if (id && /^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//.test(thumbnail ?? '')) {
-        images[id] = { url: thumbnail, ...photoSources[id] }
-      }
-    }
-    const complete = Object.keys(images).length === ids.length
-    const response = Response.json({ images }, {
-      headers: { 'Cache-Control': complete ? 'public, max-age=86400' : 'no-store' },
-    })
-    if (complete) context.waitUntil(caches.default.put(cacheKey, response.clone()).catch(() => {}))
-    return response
+    const images = await wikimediaPhotos(ids.map((id) => [id, photoSources[id]]))
+    return photoResponse(context, cacheKey, { images }, Object.keys(images).length === ids.length)
   } catch (error) {
     console.warn('Wikimedia photo lookup failed', error.message)
     return Response.json({ error: 'Photo service unavailable' }, { status: 502 })
+  }
+}
+
+async function cluePhoto(url, context) {
+  const id = url.searchParams.get('animalId')
+  if (!knownAnimal(id) || !Object.hasOwn(cluePhotoSources, id)) {
+    return Response.json({ error: 'Unknown animal' }, { status: 404 })
+  }
+
+  const cacheUrl = new URL('/api/clue-photo', url)
+  cacheUrl.searchParams.set('animalId', id)
+  const cacheKey = new Request(cacheUrl)
+  const cached = await caches.default.match(cacheKey)
+  if (cached) return cached
+
+  try {
+    const images = await wikimediaPhotos([[id, cluePhotoSources[id]]])
+    if (!images[id]) throw new Error('Wikimedia returned no clue thumbnail')
+    return photoResponse(context, cacheKey, { image: images[id] })
+  } catch (error) {
+    console.warn('Wikimedia clue photo lookup failed', id, error.message)
+    return Response.json({ error: 'Clue photo unavailable' }, { status: 502 })
   }
 }
 
@@ -142,6 +174,8 @@ export default {
     try {
       if (url.pathname === '/api/photos' && request.method === 'GET') {
         response = await photos(url, context)
+      } else if (url.pathname === '/api/clue-photo' && request.method === 'GET') {
+        response = await cluePhoto(url, context)
       } else if ((url.pathname === '/api/collection' && request.method === 'GET') ||
                  (url.pathname === '/api/games' && request.method === 'POST')) {
         const bookKey = await readBookKey(request)

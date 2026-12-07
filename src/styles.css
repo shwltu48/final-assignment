@@ -307,6 +307,23 @@ img.fox { object-position: 50% 42%; }
 .result-photo img { height: clamp(139px, 40vw, 239px); }
 .result-photo figcaption { padding: 10px 11px; }
 .result-photo p { margin: 0 0 5px; line-height: 1.55; font-weight: 700; }
+.clue-photo {
+  margin: 0 0 15px;
+  border: 1px solid #729685;
+  border-radius: 12px;
+  background: #e3f5e8;
+  padding: 0 12px;
+}
+.clue-photo summary {
+  cursor: pointer;
+  padding-block: 10px;
+  min-height: 44px;
+  font-weight: 800;
+}
+.clue-photo > p, .clue-photo > div, .clue-photo figure { margin: 0 0 12px; }
+.clue-photo figcaption { margin-bottom: 8px; font-weight: 800; line-height: 1.5; }
+.clue-photo img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; background: #fffdf3; }
+.clue-photo small { display: block; margin-top: 7px; }
 .result-photo small, .credits { color: var(--muted); font-size: .77rem; }
 .credits { max-width: 760px; margin-inline: auto; padding: 0 clamp(19px, 4vw, 45px) 15px; }
 .credits summary { cursor: pointer; width: fit-content; padding-block: 5px; }

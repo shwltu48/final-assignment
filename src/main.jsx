@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { animals, commonsUrl } from './animals'
 import { newRound } from './rounds'
-import { loadCollection, loadPhotos, newId, saveGame } from './game-api'
+import { loadCluePhoto, loadCollection, loadPhotos, newId, saveGame } from './game-api'
 import { roundsPerGame, summarizeRounds } from './game-rules'
 import { Collection, GameSummary } from './game-records'
 import foxDetective from './art/fox-detective.webp'
@@ -33,6 +33,51 @@ function AnimalPhoto({ animal, remote, alt }) {
     <img src={external ? remote.url : animal.photo} className={animal.id} alt={alt}
       data-photo-source={external ? 'wikimedia' : 'local'} referrerPolicy="no-referrer"
       onError={external ? () => setFailed(true) : undefined} />
+  )
+}
+
+function CluePhoto({ animalId }) {
+  const [photo, setPhoto] = useState(null)
+  const [status, setStatus] = useState('idle')
+  const pending = useRef(null)
+
+  useEffect(() => () => pending.current?.abort(), [])
+
+  async function showPhoto() {
+    pending.current?.abort()
+    const controller = new AbortController()
+    pending.current = controller
+    setStatus('loading')
+    setPhoto(null)
+    try {
+      const image = await loadCluePhoto(animalId, controller.signal)
+      if (!controller.signal.aborted) setPhoto(image)
+    } catch {
+      if (!controller.signal.aborted) setStatus('failed')
+    }
+  }
+
+  return (
+    <details className="clue-photo" onToggle={(event) => {
+      if (event.currentTarget.open && !pending.current) showPhoto()
+    }}>
+      <summary>단서 찾기</summary>
+      {status === 'loading' && <p role="status">사진을 불러오는 중이에요.</p>}
+      {status === 'failed' && (
+        <div>
+          <p role="status">사진을 불러오지 못했어요.</p>
+          <button className="secondary" type="button" onClick={showPhoto}>다시 불러오기</button>
+        </div>
+      )}
+      {photo && status !== 'failed' && (
+        <figure hidden={status !== 'ready'}>
+          <figcaption>{photo.observation}</figcaption>
+          <img src={photo.url} alt={photo.alt} referrerPolicy="no-referrer"
+            onLoad={() => setStatus('ready')} onError={() => setStatus('failed')} />
+          <small><PhotoCredit animal={photo} /></small>
+        </figure>
+      )}
+    </details>
   )
 }
 
@@ -243,6 +288,7 @@ function Game() {
                 <small><PhotoCredit animal={photos[answer.id] ?? answer} /></small>
               </figcaption>
             </figure>
+            <CluePhoto key={answer.id} animalId={answer.id} />
             {rounds.length === roundsPerGame ? (
               <button className="primary" onClick={saveCurrentGame}>최종 결과 보기 <span aria-hidden="true">→</span></button>
             ) : (
